@@ -144,7 +144,7 @@ const ProductPage = () => {
                                             const elements = [];
 
                                             if (item.type === 'heading') {
-                                                const Tag = `h${item.level}` as keyof JSX.IntrinsicElements;
+                                                const Tag = `h${item.level}` as keyof React.JSX.IntrinsicElements;
                                                 elements.push(
                                                     <motion.div
                                                         key={`h-${idx}`}
