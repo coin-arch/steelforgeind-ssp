@@ -33,12 +33,12 @@ const ContactUsPage = () => {
             opacity: 1,
             transition: { staggerChildren: 0.1, delayChildren: 0.3 }
         }
-    };
+    } as const;
 
     const itemVariants = {
         hidden: { opacity: 0, y: 30 },
         visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
-    };
+    } as const;
 
     return (
         <div className="min-h-screen bg-white font-sans text-[#071c2e]">
