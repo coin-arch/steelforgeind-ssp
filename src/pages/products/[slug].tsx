@@ -1,12 +1,13 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
+import { GetStaticProps, GetStaticPaths } from 'next';
 import { useRouter } from 'next/router';
 import Head from 'next/head';
 import Image from 'next/image';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
 import { motion } from 'framer-motion';
-import HeaderGenZ from '@/components/HeaderGenZ';
-import FooterGenZ from '@/components/FooterGenZ';
+import ProductSidebar from '@/components/ProductSidebar';
+import { getProductSidebarData, SiblingPost } from '@/lib/productHelpers';
 
 interface Post {
     title: string;
@@ -18,57 +19,18 @@ interface Post {
     slug: string;
 }
 
-const ProductPage = () => {
+interface SidebarData {
+    catName: string;
+    siblings: SiblingPost[];
+}
+
+interface ProductPageProps {
+    post: Post;
+    sidebarData: SidebarData;
+}
+
+const ProductPage: React.FC<ProductPageProps> = ({ post, sidebarData }) => {
     const router = useRouter();
-    const { slug } = router.query;
-    const [post, setPost] = useState<Post | null>(null);
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        if (!slug) return;
-
-        const fetchPost = async () => {
-            const { data, error } = await supabase
-                .from('post')
-                .select('*')
-                .eq('slug', slug)
-                .single();
-
-            if (data) {
-                setPost(data);
-            }
-            setLoading(false);
-        };
-
-        fetchPost();
-    }, [slug]);
-
-    if (loading) {
-        return (
-            <div className="flex items-center justify-center min-h-screen bg-white">
-                <motion.div
-                    animate={{ rotate: 360 }}
-                    transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
-                    className="w-12 h-12 border-4 border-[#ff4d4d] border-t-transparent rounded-full"
-                />
-            </div>
-        );
-    }
-
-    if (!post) {
-        return (
-            <div className="flex flex-col items-center justify-center min-h-screen bg-white text-[#071c2e]">
-                <h1 className="text-4xl font-bold uppercase mb-4">Product Not Found</h1>
-                <p className="mb-8 opacity-70">The product you are looking for does not exist or has been moved.</p>
-                <button
-                    onClick={() => router.push('/')}
-                    className="px-8 py-3 bg-[#ff4d4d] text-white font-bold uppercase tracking-widest hover:bg-[#632c2c] transition-colors"
-                >
-                    Back to Home
-                </button>
-            </div>
-        );
-    }
 
     const displayTitle = post.title.split('|')[0].trim();
     // Using page_hd.jpg as the primary banner background as seen in original templates
@@ -82,7 +44,7 @@ const ProductPage = () => {
                 <meta name="keywords" content={post.keywords?.join(', ')} />
             </Head>
 
-            <HeaderGenZ />
+
 
             <main>
                 {/* Refined Banner Section with Breadcrumbs */}
@@ -128,18 +90,38 @@ const ProductPage = () => {
                     <div className="container mx-auto px-6">
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
 
-                            {/* Left Column: Content (8) */}
-                            <div className="lg:col-span-8">
+                            {/* Left Column: Content (9) */}
+                            <motion.div
+                                className="lg:col-span-9"
+                                initial={{ opacity: 0, y: 15 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.5, delay: 0.1 }}
+                            >
                                 <motion.div
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
                                     transition={{ delay: 0.3, duration: 0.8 }}
                                     className="prose-plain"
                                 >
-                                    {post.structured_content ? (
-                                        post.structured_content.map((item, idx) => {
-                                            // Insert dynamic product images in the "middle" (after 3rd item or first few paragraphs)
-                                            const showImagesHere = idx === 2;
+                                    {(() => {
+                                        if (!post.structured_content) {
+                                            return (
+                                                <div
+                                                    className="text-base leading-relaxed text-gray-700 text-justify"
+                                                    dangerouslySetInnerHTML={{ __html: post.content }}
+                                                />
+                                            );
+                                        }
+
+                                        // Extract images to be used in the featured section
+                                        const contentImages = post.structured_content.filter(item => item.type === 'image');
+                                        const featuredImages = contentImages.slice(0, 2);
+                                        const featuredImgSrcs = featuredImages.map(img => img.src);
+
+                                        return post.structured_content.map((item, idx) => {
+                                            // Insert dynamic product images in the "middle" (after 3rd item)
+                                            // We'll show the "Featured" section here
+                                            const showFeaturedSectionHere = idx === 2;
 
                                             const elements = [];
 
@@ -153,9 +135,11 @@ const ProductPage = () => {
                                                         viewport={{ once: true }}
                                                         className="mt-12 mb-6"
                                                     >
-                                                        <Tag className="font-bold uppercase text-[#071c2e]" style={{ fontSize: item.level === 1 ? '1.5rem' : item.level === 2 ? '1.35rem' : '1.15rem' }}>
-                                                            {item.text}
-                                                        </Tag>
+                                                        <Tag
+                                                            className="font-bold uppercase text-[#071c2e]"
+                                                            style={{ fontSize: item.level === 1 ? '1.5rem' : item.level === 2 ? '1.35rem' : '1.15rem' }}
+                                                            dangerouslySetInnerHTML={{ __html: item.text }}
+                                                        />
                                                         <div className="w-12 h-1 bg-[#ff4d4d] mt-2"></div>
                                                     </motion.div>
                                                 );
@@ -167,30 +151,32 @@ const ProductPage = () => {
                                                         whileInView={{ opacity: 1 }}
                                                         viewport={{ once: true }}
                                                         className="text-base leading-relaxed text-gray-700 mb-6 text-justify last:mb-0"
-                                                    >
-                                                        {item.text}
-                                                    </motion.p>
+                                                        dangerouslySetInnerHTML={{ __html: item.text }}
+                                                    />
                                                 );
                                             } else if (item.type === 'image') {
-                                                elements.push(
-                                                    <motion.div
-                                                        key={`img-${idx}`}
-                                                        initial={{ opacity: 0, scale: 0.95 }}
-                                                        whileInView={{ opacity: 1, scale: 1 }}
-                                                        viewport={{ once: true }}
-                                                        className="my-10 overflow-hidden rounded-2xl shadow-sm border border-orange-100"
-                                                    >
-                                                        <img
-                                                            src={item.src}
-                                                            alt={item.alt || displayTitle}
-                                                            className="w-full h-auto object-cover"
-                                                            onError={(e) => {
-                                                                const target = e.target as HTMLImageElement;
-                                                                target.style.display = 'none';
-                                                            }}
-                                                        />
-                                                    </motion.div>
-                                                );
+                                                // Only render images in the content flow if they aren't already in the featured section
+                                                if (!featuredImgSrcs.includes(item.src)) {
+                                                    elements.push(
+                                                        <motion.div
+                                                            key={`img-${idx}`}
+                                                            initial={{ opacity: 0, scale: 0.95 }}
+                                                            whileInView={{ opacity: 1, scale: 1 }}
+                                                            viewport={{ once: true }}
+                                                            className="my-10 overflow-hidden rounded-2xl shadow-sm border border-orange-100"
+                                                        >
+                                                            <img
+                                                                src={item.src}
+                                                                alt={item.alt || displayTitle}
+                                                                className="w-full h-auto object-cover"
+                                                                onError={(e) => {
+                                                                    const target = e.target as HTMLImageElement;
+                                                                    target.style.display = 'none';
+                                                                }}
+                                                            />
+                                                        </motion.div>
+                                                    );
+                                                }
                                             } else if (item.type === 'table') {
                                                 elements.push(
                                                     <motion.div
@@ -205,7 +191,7 @@ const ProductPage = () => {
                                             }
 
                                             // If this is the middle point, insert the featured product images
-                                            if (showImagesHere) {
+                                            if (showFeaturedSectionHere) {
                                                 elements.push(
                                                     <motion.div
                                                         key="featured-images"
@@ -214,90 +200,83 @@ const ProductPage = () => {
                                                         viewport={{ once: true }}
                                                         className="my-12 grid grid-cols-1 md:grid-cols-2 gap-6"
                                                     >
-                                                        <div className="relative aspect-[4/3] group overflow-hidden rounded-2xl border-2 border-[#ff4d4d]/10 shadow-sm">
-                                                            <Image
-                                                                src={`/img/${post.slug}.jpg`}
-                                                                alt={displayTitle}
-                                                                fill
-                                                                className="object-cover transition-transform duration-700 group-hover:scale-110"
-                                                                onError={(e) => {
-                                                                    const target = e.target as HTMLImageElement;
-                                                                    target.style.display = 'none';
-                                                                }}
-                                                            />
-                                                            <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors"></div>
-                                                        </div>
-                                                        <div className="relative aspect-[4/3] group overflow-hidden rounded-2xl border-2 border-[#ff4d4d]/10 shadow-sm">
-                                                            <Image
-                                                                src={`/img/${post.slug.replace('-forging-manufacturer', '-forged-fittings-manufacturer')}.jpg`}
-                                                                alt={`${displayTitle} Fittings`}
-                                                                fill
-                                                                className="object-cover transition-transform duration-700 group-hover:scale-110"
-                                                                onError={(e) => {
-                                                                    const target = e.target as HTMLImageElement;
-                                                                    target.style.display = 'none';
-                                                                }}
-                                                            />
-                                                            <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors"></div>
-                                                        </div>
+                                                        {featuredImages.length > 0 ? (
+                                                            featuredImages.map((img, fIdx) => (
+                                                                <div key={`featured-${fIdx}`} className="relative aspect-[4/3] group overflow-hidden rounded-2xl border-2 border-[#ff4d4d]/10 shadow-sm">
+                                                                    <Image
+                                                                        src={img.src}
+                                                                        alt={img.alt || displayTitle}
+                                                                        fill
+                                                                        className="object-cover transition-transform duration-700 group-hover:scale-110"
+                                                                        onError={(e) => {
+                                                                            const target = e.target as HTMLImageElement;
+                                                                            target.style.display = 'none';
+                                                                        }}
+                                                                    />
+                                                                    <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors"></div>
+                                                                </div>
+                                                            ))
+                                                        ) : (
+                                                            // Fallback to slug-based images if no images found in content
+                                                            <>
+                                                                <div className="relative aspect-[4/3] group overflow-hidden rounded-2xl border-2 border-[#ff4d4d]/10 shadow-sm">
+                                                                    <Image
+                                                                        src={`/img/${post.slug}.jpg`}
+                                                                        alt={displayTitle}
+                                                                        fill
+                                                                        className="object-cover transition-transform duration-700 group-hover:scale-110"
+                                                                        onError={(e) => {
+                                                                            const target = e.target as HTMLImageElement;
+                                                                            target.style.display = 'none';
+                                                                        }}
+                                                                    />
+                                                                    <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors"></div>
+                                                                </div>
+                                                                <div className="relative aspect-[4/3] group overflow-hidden rounded-2xl border-2 border-[#ff4d4d]/10 shadow-sm">
+                                                                    <Image
+                                                                        src={`/img/${post.slug.replace('-forging-manufacturer', '-forged-fittings-manufacturer')}.jpg`}
+                                                                        alt={`${displayTitle} Fittings`}
+                                                                        fill
+                                                                        className="object-cover transition-transform duration-700 group-hover:scale-110"
+                                                                        onError={(e) => {
+                                                                            const target = e.target as HTMLImageElement;
+                                                                            target.style.display = 'none';
+                                                                        }}
+                                                                    />
+                                                                    <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors"></div>
+                                                                </div>
+                                                            </>
+                                                        )}
                                                     </motion.div>
                                                 );
                                             }
 
                                             return elements;
-                                        })
-                                    ) : (
-                                        <div
-                                            className="text-base leading-relaxed text-gray-700 text-justify"
-                                            dangerouslySetInnerHTML={{ __html: post.content }}
-                                        />
-                                    )}
+                                        });
+                                    })()}
                                 </motion.div>
-                            </div>
+                            </motion.div>
 
-                            {/* Right Column: Sidebar (4) */}
-                            <div className="lg:col-span-4">
-                                <aside className="sticky top-32 space-y-10">
-                                    {/* Sidebar Box 1 */}
-                                    <div className="bg-[#071c2e] p-8 text-white relative overflow-hidden group">
-                                        <div className="absolute bottom-0 right-0 w-24 h-24 bg-[#ff4d4d] opacity-10 translate-x-8 translate-y-8 rotate-45 transform group-hover:scale-150 transition-transform duration-500"></div>
-                                        <h3 className="text-xl font-bold uppercase mb-6 relative z-10">Get a Quote</h3>
-                                        <div className="space-y-6 relative z-10">
-                                            <div className="flex items-center gap-4 transition-transform hover:translate-x-1">
-                                                <i className="fa fa-envelope text-[#ff4d4d]" />
-                                                <span className="text-sm font-medium">enquiry@metalministry.in</span>
-                                            </div>
-                                            <div className="flex items-center gap-4 transition-transform hover:translate-x-1">
-                                                <i className="fa fa-phone text-[#ff4d4d]" />
-                                                <span className="text-sm font-medium">+91-9892171042</span>
-                                            </div>
-                                        </div>
-                                        <button
-                                            onClick={() => router.push('/contactus')}
-                                            className="w-full mt-8 py-4 bg-[#ff4d4d] hover:bg-white hover:text-[#071c2e] text-white font-black uppercase text-xs tracking-widest transition-all shadow-lg"
-                                        >
-                                            Send Enquiry
-                                        </button>
-                                    </div>
-
-                                    {/* Sidebar Box 2 */}
-                                    <div className="p-8 border-2 border-gray-50 bg-white">
-                                        <h4 className="text-sm font-bold uppercase mb-6 text-[#071c2e] flex items-center gap-2">
-                                            <span className="w-1 h-4 bg-[#ff4d4d]"></span> Quality Standards
-                                        </h4>
-                                        <p className="text-xs text-gray-500 leading-relaxed font-medium uppercase tracking-widest">
-                                            Our products meet ASTM / ASME / DIN / EN specifications. We are an ISO 9001:2015 Registered Company.
-                                        </p>
-                                    </div>
-                                </aside>
-                            </div>
+                            {/* Right Column: Sidebar (3) */}
+                            <motion.div
+                                className="lg:col-span-3"
+                                initial={{ opacity: 0, y: 15 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.5, delay: 0.2 }}
+                            >
+                                <ProductSidebar
+                                    currentSlug={post.slug}
+                                    initialSiblings={sidebarData.siblings}
+                                    initialCategoryName={sidebarData.catName}
+                                />
+                            </motion.div>
 
                         </div>
                     </div>
                 </section>
             </main>
 
-            <FooterGenZ />
+
 
             <style jsx global>{`
                 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap');
@@ -314,9 +293,13 @@ const ProductPage = () => {
                     font-size: 0.9rem;
                     border: 1px solid #ff4d4d;
                 }
-                .table-container thead, .table-container th {
-                    background: #ff4d4d;
-                    color: white;
+                .table-container thead, 
+                .table-container th,
+                .table-container thead td,
+                .table-container thead th,
+                .table-container tr:first-child:has(td:nth-child(3)) td {
+                    background: #ff4d4d !important;
+                    color: white !important;
                     text-align: left;
                     padding: 1rem;
                     font-weight: 700;
@@ -333,9 +316,10 @@ const ProductPage = () => {
                 .table-container tr:nth-child(even) {
                     background-color: #f9fafb;
                 }
-                .table-container tr:hover td {
-                    background: #fdfdfd;
-                    color: #000;
+                .table-container br {
+                    display: block;
+                    content: "";
+                    margin-top: 5px;
                 }
 
                 /* Custom Typography adjustments */
@@ -351,6 +335,48 @@ const ProductPage = () => {
             `}</style>
         </div>
     );
+};
+
+
+export const getStaticProps: GetStaticProps = async ({ params }) => {
+    const slug = params?.slug as string;
+
+    // Fetch post and sidebar data in parallel for ultimate speed
+    const [postRes, sidebarRes] = await Promise.all([
+        supabase.from('post').select('*').eq('slug', slug).single(),
+        getProductSidebarData(slug)
+    ]);
+
+    if (!postRes.data) {
+        return { notFound: true };
+    }
+
+    return {
+        props: {
+            post: postRes.data,
+            sidebarData: sidebarRes
+        },
+        // Revalidate every 60 seconds (Incremental Static Regeneration)
+        revalidate: 60
+    };
+};
+
+export const getStaticPaths: GetStaticPaths = async () => {
+    // We can pre-render the top 20 pages, and use fallback: 'blocking' for the rest
+    // to ensure even the first visit is fast for popular items.
+    const { data } = await supabase
+        .from('post')
+        .select('slug')
+        .limit(20);
+
+    const paths = data?.map(post => ({
+        params: { slug: post.slug }
+    })) || [];
+
+    return {
+        paths,
+        fallback: 'blocking'
+    };
 };
 
 export default ProductPage;

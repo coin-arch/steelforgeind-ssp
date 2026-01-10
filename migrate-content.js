@@ -74,10 +74,20 @@ function parseStructuredContent(html) {
             // Find all images in the element
             const imgMatches = el.matchAll(/<img.*?src="(.*?)".*?alt="(.*?)".*?>/gs);
             for (const match of imgMatches) {
+                let src = match[1].trim();
+                src = src.startsWith('http') ? src : (src.startsWith('/') ? src : '/' + src);
+
+                // Normalize aluminium alloy images to match the new plural naming convention if they are the main product images
+                if (src.includes('aluminium-alloy-1100-forging-manufacturer.jpg')) {
+                    src = '/img/aluminium-alloys-1100-forging-manufacturer.jpg';
+                } else if (src.includes('aluminium-alloy-1100-forged-bars-manufacturer.jpg')) {
+                    src = '/img/aluminium-alloys-1100-forged-fittings-manufacturer.jpg';
+                }
+
                 structured.push({
                     type: 'image',
-                    src: match[1].startsWith('http') ? match[1] : (match[1].startsWith('/') ? match[1] : '/' + match[1]),
-                    alt: match[2]
+                    src: src,
+                    alt: match[2].trim()
                 });
             }
             return;
@@ -110,10 +120,10 @@ async function migrate() {
                 structured_content: structured_content,
                 meta_title: title,
                 meta_description: description,
-                keywords: ["Alloy Steel 2515", "Forging", "Manufacturer", "UNS G25150", "AISI 2515"],
+                keywords: ["Aluminium Alloy 1100", "Forging", "Manufacturer", "UNS J91100", "Forged Bars"],
                 published_at: new Date().toISOString()
             }
-        ]);
+        ], { onConflict: 'slug' });
 
     if (error) {
         console.error('Migration error:', error);

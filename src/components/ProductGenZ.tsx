@@ -7,14 +7,14 @@ import { motion, useInView } from 'framer-motion';
 import { FaArrowRight } from 'react-icons/fa';
 
 const products = [
-    { name: 'Alloy Steel', image: '/img/alloy-steel-forging.jpg', link: '#' },
-    { name: 'Aluminium Alloys', image: '/img/aluminium-alloy-forging.jpg', link: '#' },
-    { name: 'Carbon Steel', image: '/img/carbon-steel-forging.jpg', link: '#' },
-    { name: 'Copper Alloys', image: '/img/copper-alloy-forging.jpg', link: '#' },
-    { name: 'Stainless Steel', image: '/img/stainless-steel-forging.jpg', link: '#' },
-    { name: 'Nickel Alloys', image: '/img/nickel-alloy-forging.jpg', link: '#' },
-    { name: 'Tool Steel', image: '/img/tool-steel-forging.jpg', link: '#' },
-    { name: 'Titanium Alloys', image: '/img/titanium-alloy-forging.jpg', link: '#' },
+    { name: 'Alloy Steel', image: '/img/alloy-steel-forging.jpg', link: '/products/alloy-steel-2515-forging-manufacturer' },
+    { name: 'Aluminium Alloys', image: '/img/aluminium-alloy-forging.jpg', link: '/products/aluminium-alloys-1100-forging-manufacturer' },
+    { name: 'Carbon Steel', image: '/img/carbon-steel-forging.jpg', link: '/products/carbon-steel-1005-forging-manufacturer' },
+    { name: 'Copper Alloys', image: '/img/copper-alloy-forging.jpg', link: '/products/copper-alloys-c613-forging-manufacturer' },
+    { name: 'Stainless Steel', image: '/img/stainless-steel-forging.jpg', link: '/products/stainless-steel-302-forging-manufacturer' },
+    { name: 'Nickel Alloys', image: '/img/nickel-alloy-forging.jpg', link: '/products/custom-450-forging-manufacturer' },
+    { name: 'Tool Steel', image: '/img/tool-steel-forging.jpg', link: '/products/tool-steel-a2-manufacturer' },
+    { name: 'Titanium Alloys', image: '/img/titanium-alloy-forging.jpg', link: '/products/titanium-alloys-4al-3mo-1v-forging-manufacturer' },
 ];
 
 const ProductGenZ = () => {

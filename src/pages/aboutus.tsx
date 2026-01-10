@@ -3,8 +3,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import HeaderGenZ from '@/components/HeaderGenZ';
-import FooterGenZ from '@/components/FooterGenZ';
+
 import Link from 'next/link';
 import { FaChevronRight } from 'react-icons/fa';
 
@@ -26,7 +25,7 @@ const AboutUsPage = () => {
 
     return (
         <div className="min-h-screen bg-white font-sans">
-            <HeaderGenZ />
+
 
             <main>
                 <div className="bg-white overflow-hidden pb-20">
@@ -245,7 +244,7 @@ const AboutUsPage = () => {
                 </div>
             </main>
 
-            <FooterGenZ />
+
         </div>
     );
 };

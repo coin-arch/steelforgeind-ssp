@@ -15,23 +15,33 @@ const navLinks = [
         name: 'Products',
         href: '#products',
         dropdown: [
-            { name: 'Alloy Steel 2515 Forging', href: '/products/alloy-steel-2515-forging-manufacturer' },
-            { name: 'Aluminium Alloys 1100 Forging', href: '/products/aluminium-alloys-1100-forging-manufacturer' },
-            { name: 'Carbon Steel', href: '#' },
-            { name: 'Copper Alloys', href: '#' },
-            { name: 'Stainless Steel', href: '#' },
-            { name: 'Nickel Alloys', href: '#' },
-            { name: 'Tool Steel', href: '#' },
-            { name: 'Titanium Alloys', href: '#' }
+            { name: 'Alloy Steel', href: '/products/alloy-steel-2515-forging-manufacturer' },
+            { name: 'Aluminium Alloys', href: '/products/aluminium-alloys-1100-forging-manufacturer' },
+            { name: 'Carbon Steel', href: '/products/carbon-steel-1005-forging-manufacturer' },
+            { name: 'Copper Alloys', href: '/products/copper-alloys-c613-forging-manufacturer' },
+            { name: 'Stainless Steel', href: '/products/stainless-steel-302-forging-manufacturer' },
+            { name: 'Nickel Alloys', href: '/products/custom-450-forging-manufacturer' },
+            { name: 'Tool Steel', href: '/products/tool-steel-a2-manufacturer' },
+            { name: 'Titanium Alloys', href: '/products/titanium-alloys-4al-3mo-1v-forging-manufacturer' }
         ]
     },
     {
         name: 'Data Sheet',
         href: '#datasheet',
         dropdown: [
-            'Alloy & Stainless Steels', 'Aluminium Alloys', 'Magnesium Alloys',
-            'Copper Alloys', 'Electronic alloys', 'Nickel Alloys',
-            'Titanium Alloys', 'AMS', 'ASTM', 'BMS', 'MIL', 'MISC', 'QQA'
+            { name: 'Alloy & Stainless Steels', href: '/datasheets/alloy-and-stainless-steel-forge-manufacturer' },
+            { name: 'Aluminium Alloys', href: '/datasheets/aluminium-alloys-forging-manufacturer' },
+            { name: 'Magnesium Alloys', href: '/datasheets/magnesium-alloys-forging-manufacturer' },
+            { name: 'Copper Alloys', href: '/datasheets/copper-alloy-steel-forge-manufacturer' },
+            { name: 'Electronic alloys', href: '/datasheets/electronic-alloys-forge-manufacturer' },
+            { name: 'Nickel Alloys', href: '/datasheets/nickel-alloy-forge-manufacturer' },
+            { name: 'Titanium Alloys', href: '/datasheets/titanium-alloy-manufacturer' },
+            { name: 'AMS', href: '/datasheets/ams-spec' },
+            { name: 'ASTM', href: '/datasheets/astm-spec' },
+            { name: 'BMS', href: '/datasheets/bms-spec' },
+            { name: 'MIL', href: '/datasheets/military-and-defense' },
+            { name: 'MISC', href: '/datasheets/misc-spec' },
+            { name: 'QQA', href: '/datasheets/qqa-spec' }
         ]
     },
     { name: 'Contact Us', href: '/contactus' },

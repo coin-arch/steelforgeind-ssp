@@ -4,8 +4,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import HeaderGenZ from '@/components/HeaderGenZ';
-import FooterGenZ from '@/components/FooterGenZ';
+
 import { FaChevronRight, FaPhone, FaEnvelope, FaMapMarkerAlt, FaPaperPlane } from 'react-icons/fa';
 
 const ContactUsPage = () => {
@@ -42,7 +41,7 @@ const ContactUsPage = () => {
 
     return (
         <div className="min-h-screen bg-white font-sans text-[#071c2e]">
-            <HeaderGenZ />
+
 
             <main>
                 {/* Cinematic Banner */}
@@ -247,7 +246,7 @@ const ContactUsPage = () => {
                 </section>
             </main>
 
-            <FooterGenZ />
+
         </div>
     );
 };
