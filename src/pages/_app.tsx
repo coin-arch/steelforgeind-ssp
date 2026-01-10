@@ -5,8 +5,8 @@ import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { Poppins } from 'next/font/google';
 import { motion, AnimatePresence } from 'framer-motion';
-import HeaderGenZ from '@/components/HeaderGenZ';
-import FooterGenZ from '@/components/FooterGenZ';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
 
 const poppins = Poppins({
     subsets: ['latin'],
@@ -37,7 +37,7 @@ export default function App({ Component, pageProps }: AppProps) {
                 <title>Forging Manufacture | Metal Ministry Inc.</title>
             </Head>
 
-            <HeaderGenZ />
+            <Header />
 
             <AnimatePresence>
                 <motion.div
@@ -51,7 +51,7 @@ export default function App({ Component, pageProps }: AppProps) {
                 </motion.div>
             </AnimatePresence>
 
-            <FooterGenZ />
+            <Footer />
         </div>
     );
 }

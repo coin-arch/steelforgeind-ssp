@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaEnvelope, FaPhone, FaFacebook, FaTwitter, FaGoogle, FaBars, FaTimes, FaChevronDown } from 'react-icons/fa';
+import { FaEnvelope, FaWhatsapp, FaFacebook, FaTwitter, FaGoogle, FaBars, FaTimes, FaChevronDown } from 'react-icons/fa';
 
 // ... imports ...
 
@@ -62,7 +62,7 @@ const RevealLink = ({ text, scrolled }: { text: string; scrolled: boolean }) => 
     );
 };
 
-const HeaderGenZ = () => {
+const Header = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [hoveredLink, setHoveredLink] = useState<string | null>(null);
     const [scrolled, setScrolled] = useState(false);
@@ -91,7 +91,7 @@ const HeaderGenZ = () => {
                                     <FaEnvelope /> <span>enquiry@metalministry.in</span>
                                 </a>
                                 <div className="flex items-center space-x-2">
-                                    <FaPhone /> <span>+91-9892171042</span>
+                                    <FaWhatsapp /> <span>+91-9892171042</span>
                                 </div>
                             </div>
                             <div className="flex items-center space-x-4 hidden md:flex">
@@ -258,4 +258,4 @@ const HeaderGenZ = () => {
     );
 };
 
-export default HeaderGenZ;
+export default Header;

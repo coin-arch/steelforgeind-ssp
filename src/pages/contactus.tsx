@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { FaChevronRight, FaPhone, FaEnvelope, FaMapMarkerAlt, FaPaperPlane } from 'react-icons/fa';
+import { FaChevronRight, FaWhatsapp, FaEnvelope, FaMapMarkerAlt, FaPaperPlane } from 'react-icons/fa';
 
 const ContactUsPage = () => {
     const [formData, setFormData] = useState({
@@ -122,7 +122,7 @@ const ContactUsPage = () => {
                                     {/* Phone */}
                                     <motion.div variants={itemVariants} className="flex gap-6 group">
                                         <div className="w-14 h-14 bg-[#071c2e] text-[#ff4d4d] rounded-sm flex items-center justify-center shrink-0 group-hover:bg-[#ff4d4d] group-hover:text-white transition-all duration-300">
-                                            <FaPhone className="text-2xl" />
+                                            <FaWhatsapp className="text-2xl" />
                                         </div>
                                         <div>
                                             <h4 className="font-black uppercase text-sm mb-2 tracking-widest text-gray-400">Call Us</h4>

@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { motion, useScroll, useTransform, useInView } from 'framer-motion';
 import { FaArrowRight, FaCheckCircle } from 'react-icons/fa';
 
-const AboutGenZ = () => {
+const About = () => {
     const containerRef = useRef(null);
     const isInView = useInView(containerRef, { once: true, margin: "-50px" });
 
@@ -103,4 +103,4 @@ const AboutGenZ = () => {
     );
 };
 
-export default AboutGenZ;
+export default About;

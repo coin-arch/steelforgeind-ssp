@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
 import { motion } from 'framer-motion';
-import { FaPaperPlane, FaPhone, FaEnvelope, FaChevronRight } from 'react-icons/fa';
+import { FaPaperPlane, FaWhatsapp, FaEnvelope, FaChevronRight } from 'react-icons/fa';
 
 import { getProductSidebarData, SiblingPost } from '@/lib/productHelpers';
 
@@ -167,7 +167,7 @@ const ProductSidebar: React.FC<ProductSidebarProps> = ({ currentSlug, initialSib
                 <div className="mt-10 pt-10 border-t border-white/10 space-y-4">
                     <div className="flex items-center gap-4 group cursor-pointer">
                         <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-[#ff4d4d] group-hover:border-[#ff4d4d] transition-all">
-                            <FaPhone className="text-sm" />
+                            <FaWhatsapp className="text-sm" />
                         </div>
                         <div>
                             <p className="text-[10px] uppercase text-white/40 font-bold tracking-widest">Call Us</p>

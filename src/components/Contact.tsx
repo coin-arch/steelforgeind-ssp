@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { FaPaperPlane } from 'react-icons/fa';
 
-const ContactGenZ = () => {
+const Contact = () => {
     const [formData, setFormData] = useState({
         name: '',
         email: '',
@@ -134,4 +134,4 @@ const ContactGenZ = () => {
     );
 };
 
-export default ContactGenZ;
+export default Contact;

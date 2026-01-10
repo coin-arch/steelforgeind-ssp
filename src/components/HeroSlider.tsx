@@ -30,7 +30,7 @@ const slides = [
     },
 ];
 
-const HeroSliderGenZ = () => {
+const HeroSlider = () => {
     const [current, setCurrent] = useState(0);
 
     useEffect(() => {
@@ -146,4 +146,4 @@ const HeroSliderGenZ = () => {
     );
 };
 
-export default HeroSliderGenZ;
+export default HeroSlider;

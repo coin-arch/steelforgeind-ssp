@@ -1,8 +1,8 @@
 import React from 'react';
-import HeroSliderGenZ from '@/components/HeroSliderGenZ';
-import AboutGenZ from '@/components/AboutGenZ';
-import ProductGenZ from '@/components/ProductGenZ';
-import ContactGenZ from '@/components/ContactGenZ';
+import HeroSlider from '@/components/HeroSlider';
+import About from '@/components/About';
+import Product from '@/components/Product';
+import Contact from '@/components/Contact';
 
 /**
  * Main Home Page (Pages Router)
@@ -11,10 +11,10 @@ import ContactGenZ from '@/components/ContactGenZ';
 export default function Home() {
     return (
         <main className="min-h-screen bg-white">
-            <HeroSliderGenZ />
-            <AboutGenZ />
-            <ProductGenZ />
-            <ContactGenZ />
+            <HeroSlider />
+            <About />
+            <Product />
+            <Contact />
         </main>
     );
 }

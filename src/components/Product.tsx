@@ -17,7 +17,7 @@ const products = [
     { name: 'Titanium Alloys', image: '/img/titanium-alloy-forging.jpg', link: '/products/titanium-alloys-4al-3mo-1v-forging-manufacturer' },
 ];
 
-const ProductGenZ = () => {
+const Product = () => {
     const containerRef = useRef(null);
     const isInView = useInView(containerRef, { once: true, margin: "-50px" });
 
@@ -91,4 +91,4 @@ const ProductGenZ = () => {
     );
 };
 
-export default ProductGenZ;
+export default Product;
